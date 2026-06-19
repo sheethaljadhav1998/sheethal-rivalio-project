@@ -10,8 +10,8 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/rivalio/taskflow/internal/models"
-	"github.com/rivalio/taskflow/internal/store"
+	"github.com/rivalio/taskboard/internal/models"
+	"github.com/rivalio/taskboard/internal/store"
 )
 
 // Store is the PostgreSQL implementation of store.Store.

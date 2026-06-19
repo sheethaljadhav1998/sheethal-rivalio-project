@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/rivalio/taskflow/internal/models"
+	"github.com/rivalio/taskboard/internal/models"
 )
 
 func TestSignup(t *testing.T) {

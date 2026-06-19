@@ -1,4 +1,4 @@
-# TaskFlow — Full-Stack Task Management Application
+# TaskBoard — Full-Stack Task Management Application
 
 A task management application with a **Go** REST API, a **Next.js** frontend, and **PostgreSQL** persistence.
 
@@ -46,11 +46,11 @@ Prerequisites: Go 1.26+, Node 22+, PostgreSQL running locally.
 
 ```bash
 # 1. Database
-createdb taskflow
+createdb taskboard
 
 # 2. Backend (migrations run automatically on boot)
 cd backend
-export DATABASE_URL="postgres://localhost:5432/taskflow?sslmode=disable"
+export DATABASE_URL="postgres://localhost:5432/taskboard?sslmode=disable"
 export JWT_SECRET="change-me-to-a-32+-char-secret-in-prod!"
 go run ./cmd/server
 
@@ -68,8 +68,8 @@ A [`render.yaml`](render.yaml) Blueprint provisions everything (web service + Po
 
 1. Push the repository to GitHub.
 2. In the [Render dashboard](https://dashboard.render.com), click **New → Blueprint** and select the repo.
-3. Render reads `render.yaml`, creates the `taskflow` web service and the `taskflow-db` PostgreSQL instance, wires `DATABASE_URL`, and generates a random `JWT_SECRET` automatically.
-4. Click **Apply** — the first deploy builds the Docker image and the app goes live at `https://taskflow-<hash>.onrender.com`. Database migrations run automatically when the API boots.
+3. Render reads `render.yaml`, creates the `taskboard` web service and the `taskboard-db` PostgreSQL instance, wires `DATABASE_URL`, and generates a random `JWT_SECRET` automatically.
+4. Click **Apply** — the first deploy builds the Docker image and the app goes live at `https://taskboard-<hash>.onrender.com`. Database migrations run automatically when the API boots.
 
 Subsequent pushes to the default branch auto-deploy.
 

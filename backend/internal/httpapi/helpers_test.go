@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rivalio/taskflow/internal/auth"
-	"github.com/rivalio/taskflow/internal/config"
-	"github.com/rivalio/taskflow/internal/models"
-	"github.com/rivalio/taskflow/internal/realtime"
+	"github.com/rivalio/taskboard/internal/auth"
+	"github.com/rivalio/taskboard/internal/config"
+	"github.com/rivalio/taskboard/internal/models"
+	"github.com/rivalio/taskboard/internal/realtime"
 )
 
 const testSecret = "test-secret-test-secret-test-secret!"

@@ -12,9 +12,9 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/rivalio/taskflow/internal/models"
-	"github.com/rivalio/taskflow/internal/realtime"
-	"github.com/rivalio/taskflow/internal/store"
+	"github.com/rivalio/taskboard/internal/models"
+	"github.com/rivalio/taskboard/internal/realtime"
+	"github.com/rivalio/taskboard/internal/store"
 )
 
 const (

@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/rivalio/taskflow/internal/models"
+	"github.com/rivalio/taskboard/internal/models"
 )
 
 // Sentinel errors returned by store implementations so handlers can map

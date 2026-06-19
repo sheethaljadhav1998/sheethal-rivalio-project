@@ -15,14 +15,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TaskFlow",
+  title: "TaskBoard",
   description: "Full-stack task management application",
 };
 
 // Applies the persisted theme before first paint to avoid a flash.
 const themeScript = `
 try {
-  var t = localStorage.getItem("taskflow.theme");
+  var t = localStorage.getItem("taskboard.theme");
   if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
     document.documentElement.classList.add("dark");
   }

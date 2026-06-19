@@ -3,7 +3,7 @@ import type { ApiErrorBody } from "./types";
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8090";
 
-const TOKEN_KEY = "taskflow.token";
+const TOKEN_KEY = "taskboard.token";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;

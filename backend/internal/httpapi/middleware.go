@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/rivalio/taskflow/internal/auth"
+	"github.com/rivalio/taskboard/internal/auth"
 )
 
 type contextKey string

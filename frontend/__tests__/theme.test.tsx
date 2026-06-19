@@ -32,11 +32,11 @@ describe("theme toggle", () => {
     );
 
     expect(document.documentElement).toHaveClass("dark");
-    expect(window.localStorage.getItem("taskflow.theme")).toBe("dark");
+    expect(window.localStorage.getItem("taskboard.theme")).toBe("dark");
   });
 
   it("restores a persisted dark preference", () => {
-    window.localStorage.setItem("taskflow.theme", "dark");
+    window.localStorage.setItem("taskboard.theme", "dark");
     renderToggle();
     expect(document.documentElement).toHaveClass("dark");
     expect(
@@ -45,12 +45,12 @@ describe("theme toggle", () => {
   });
 
   it("toggles back to light", async () => {
-    window.localStorage.setItem("taskflow.theme", "dark");
+    window.localStorage.setItem("taskboard.theme", "dark");
     renderToggle();
     await userEvent.click(
       screen.getByRole("button", { name: /switch to light mode/i }),
     );
     expect(document.documentElement).not.toHaveClass("dark");
-    expect(window.localStorage.getItem("taskflow.theme")).toBe("light");
+    expect(window.localStorage.getItem("taskboard.theme")).toBe("light");
   });
 });

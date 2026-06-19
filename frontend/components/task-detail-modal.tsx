@@ -176,7 +176,7 @@ export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
                 >
                   <a
                     href={downloadUrl(a.id)}
-                    className="min-w-0 flex-1 truncate font-medium text-blue-600 hover:underline dark:text-blue-400"
+                    className="min-w-0 flex-1 truncate font-medium text-rose-600 hover:underline dark:text-rose-400"
                     download={a.fileName}
                   >
                     {a.fileName}

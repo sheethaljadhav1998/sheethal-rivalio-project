@@ -13,8 +13,8 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 
-	"github.com/rivalio/taskflow/internal/models"
-	"github.com/rivalio/taskflow/internal/store"
+	"github.com/rivalio/taskboard/internal/models"
+	"github.com/rivalio/taskboard/internal/store"
 )
 
 // Only images and common document formats are accepted.

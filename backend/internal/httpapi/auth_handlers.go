@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/rivalio/taskflow/internal/auth"
-	"github.com/rivalio/taskflow/internal/models"
-	"github.com/rivalio/taskflow/internal/store"
+	"github.com/rivalio/taskboard/internal/auth"
+	"github.com/rivalio/taskboard/internal/models"
+	"github.com/rivalio/taskboard/internal/store"
 )
 
 type credentialsRequest struct {

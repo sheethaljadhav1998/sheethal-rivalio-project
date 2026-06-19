@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/rivalio/taskflow/internal/models"
+	"github.com/rivalio/taskboard/internal/models"
 )
 
 // Exercises the 500 branches by forcing store failures.

@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/rivalio/taskflow/internal/models"
-	"github.com/rivalio/taskflow/internal/store"
+	"github.com/rivalio/taskboard/internal/models"
+	"github.com/rivalio/taskboard/internal/store"
 )
 
 // fakeStore is an in-memory store.Store used for handler unit tests.

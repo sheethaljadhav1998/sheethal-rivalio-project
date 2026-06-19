@@ -7,7 +7,7 @@
 
 services:
   - type: web
-    name: taskflow
+    name: taskboard
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
@@ -15,7 +15,7 @@ services:
     envVars:
       - key: DATABASE_URL
         fromDatabase:
-          name: taskflow-db
+          name: taskboard-db
           property: connectionString
       - key: JWT_SECRET
         generateValue: true # Render generates a strong random value
@@ -29,12 +29,12 @@ services:
     # disk, so uploads are lost on redeploy/restart. To persist them, move to
     # a paid plan and uncomment:
     # disk:
-    #   name: taskflow-uploads
+    #   name: taskboard-uploads
     #   mountPath: /data
     #   sizeGB: 1
 
 databases:
-  - name: taskflow-db
+  - name: taskboard-db
     plan: free
-    databaseName: taskflow
-    user: taskflow
+    databaseName: taskboard
+    user: taskboard

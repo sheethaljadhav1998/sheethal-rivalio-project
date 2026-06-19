@@ -8,7 +8,7 @@ import (
 	"net/textproto"
 	"testing"
 
-	"github.com/rivalio/taskflow/internal/models"
+	"github.com/rivalio/taskboard/internal/models"
 )
 
 func uploadFile(t *testing.T, h http.Handler, taskID, token, fileName, contentType string, content []byte) *httptest.ResponseRecorder {

@@ -8,9 +8,9 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 
-	"github.com/rivalio/taskflow/internal/config"
-	"github.com/rivalio/taskflow/internal/realtime"
-	"github.com/rivalio/taskflow/internal/store"
+	"github.com/rivalio/taskboard/internal/config"
+	"github.com/rivalio/taskboard/internal/realtime"
+	"github.com/rivalio/taskboard/internal/store"
 )
 
 // Server wires configuration, persistence and realtime into HTTP handlers.

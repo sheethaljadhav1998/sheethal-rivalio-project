@@ -1,6 +1,6 @@
-# TaskFlow Frontend
+# TaskBoard Frontend
 
-Next.js (App Router) frontend for the TaskFlow task management application.
+Next.js (App Router) frontend for the TaskBoard task management application.
 See the [root README](../README.md) for full setup instructions.
 
 ```bash

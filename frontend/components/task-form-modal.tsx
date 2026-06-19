@@ -71,7 +71,7 @@ export function TaskFormModal({ task, onClose, onSubmit }: TaskFormModalProps) {
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded-xl border border-zinc-300 bg-transparent px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-zinc-700 dark:[color-scheme:dark]";
+    "mt-1.5 w-full rounded-xl border border-zinc-300 bg-transparent px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 dark:border-zinc-700 dark:[color-scheme:dark]";
 
   return (
     <div
@@ -210,7 +210,7 @@ export function TaskFormModal({ task, onClose, onSubmit }: TaskFormModalProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-500 hover:shadow disabled:opacity-60"
+              className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-rose-500 hover:shadow-lg disabled:translate-y-0 disabled:opacity-60"
             >
               {submitting ? "Saving…" : task ? "Save changes" : "Create task"}
             </button>

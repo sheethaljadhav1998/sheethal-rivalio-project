@@ -1,4 +1,4 @@
-module github.com/rivalio/taskflow
+module github.com/rivalio/taskboard
 
 go 1.26.4
 

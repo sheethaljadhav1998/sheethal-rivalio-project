@@ -12,7 +12,7 @@ import {
 
 type Theme = "light" | "dark";
 
-const THEME_KEY = "taskflow.theme";
+const THEME_KEY = "taskboard.theme";
 
 interface ThemeState {
   theme: Theme;

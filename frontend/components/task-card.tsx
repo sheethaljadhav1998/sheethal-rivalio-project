@@ -9,6 +9,12 @@ const priorityStyles: Record<Task["priority"], string> = {
   low: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300",
 };
 
+const priorityAccent: Record<Task["priority"], string> = {
+  high: "border-l-4 border-l-red-500",
+  medium: "border-l-4 border-l-amber-500",
+  low: "border-l-4 border-l-emerald-500",
+};
+
 const statusLabels: Record<Task["status"], string> = {
   todo: "To do",
   in_progress: "In progress",
@@ -47,13 +53,13 @@ export function TaskCard({
     !done && task.dueDate !== null && new Date(task.dueDate) < new Date();
 
   return (
-    <li className="group flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+    <li className={`group flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900 ${priorityAccent[task.priority]}`}>
       <input
         type="checkbox"
         checked={done}
         onChange={() => onToggleComplete(task)}
         aria-label={done ? "Mark as not done" : "Mark as done"}
-        className="mt-1 size-4 shrink-0 accent-blue-600"
+        className="mt-1 size-4 shrink-0 accent-rose-600"
       />
 
       <button
@@ -62,7 +68,7 @@ export function TaskCard({
         className="min-w-0 flex-1 text-left"
       >
         <p
-          className={`truncate font-medium ${
+          className={`truncate font-semibold ${
             done ? "text-zinc-400 line-through dark:text-zinc-500" : ""
           }`}
         >

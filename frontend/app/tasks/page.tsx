@@ -105,11 +105,11 @@ export default function TasksPage() {
     <div className="mx-auto min-h-screen w-full max-w-3xl px-4 py-6 sm:py-10">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">TaskFlow</h1>
+          <h1 className="text-2xl font-bold tracking-tight">TaskBoard</h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {user.email}
             {user.role === "admin" && (
-              <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+              <span className="ml-2 rounded-full bg-rose-100 px-2 py-0.5 text-xs font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                 admin
               </span>
             )}
@@ -139,7 +139,7 @@ export default function TasksPage() {
               setFormTask(null);
               setFormOpen(true);
             }}
-            className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-500 hover:shadow"
+            className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-rose-500 hover:shadow-lg"
           >
             + New task
           </button>

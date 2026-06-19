@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/rivalio/taskflow/internal/models"
+	"github.com/rivalio/taskboard/internal/models"
 )
 
 // handleEvents streams task events to the client using Server-Sent Events.

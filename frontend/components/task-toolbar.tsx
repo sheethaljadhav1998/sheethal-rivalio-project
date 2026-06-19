@@ -9,7 +9,7 @@ interface TaskToolbarProps {
 }
 
 const selectClass =
-  "rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-zinc-700 dark:bg-zinc-900";
+  "rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 dark:border-zinc-700 dark:bg-zinc-900";
 
 export function TaskToolbar({ query, isAdmin, onChange }: TaskToolbarProps) {
   return (
@@ -20,7 +20,7 @@ export function TaskToolbar({ query, isAdmin, onChange }: TaskToolbarProps) {
         onChange={(e) => onChange({ q: e.target.value, page: 1 })}
         placeholder="Search by title…"
         aria-label="Search tasks by title"
-        className="w-full flex-1 rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 sm:min-w-48 dark:border-zinc-700 dark:bg-zinc-900"
+        className="w-full flex-1 rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 sm:min-w-48 dark:border-zinc-700 dark:bg-zinc-900"
       />
 
       <div className="flex flex-wrap items-center gap-2">
@@ -69,7 +69,7 @@ export function TaskToolbar({ query, isAdmin, onChange }: TaskToolbarProps) {
               type="checkbox"
               checked={query.all}
               onChange={(e) => onChange({ all: e.target.checked, page: 1 })}
-              className="accent-blue-600"
+              className="accent-rose-600"
             />
             All users
           </label>

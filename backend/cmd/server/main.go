@@ -10,11 +10,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/rivalio/taskflow/internal/config"
-	"github.com/rivalio/taskflow/internal/database"
-	"github.com/rivalio/taskflow/internal/httpapi"
-	"github.com/rivalio/taskflow/internal/realtime"
-	"github.com/rivalio/taskflow/internal/store/postgres"
+	"github.com/rivalio/taskboard/internal/config"
+	"github.com/rivalio/taskboard/internal/database"
+	"github.com/rivalio/taskboard/internal/httpapi"
+	"github.com/rivalio/taskboard/internal/realtime"
+	"github.com/rivalio/taskboard/internal/store/postgres"
 )
 
 func main() {

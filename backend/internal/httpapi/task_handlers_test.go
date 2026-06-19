@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rivalio/taskflow/internal/models"
+	"github.com/rivalio/taskboard/internal/models"
 )
 
 func seedTask(t *testing.T, st *fakeStore, userID, title, status, priority string, due *time.Time) *models.Task {

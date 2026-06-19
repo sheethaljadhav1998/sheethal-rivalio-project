@@ -71,7 +71,7 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-transparent px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-zinc-700"
+              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-transparent px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 dark:border-zinc-700"
               placeholder="you@example.com"
             />
             {fieldErrors.email && (
@@ -91,7 +91,7 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
               autoComplete={isLogin ? "current-password" : "new-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-transparent px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-zinc-700"
+              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-transparent px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 dark:border-zinc-700"
               placeholder={isLogin ? "Your password" : "At least 8 characters"}
             />
             {fieldErrors.password && (
@@ -113,7 +113,7 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-500 hover:shadow disabled:opacity-60"
+            className="w-full rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-rose-500 hover:shadow-lg disabled:translate-y-0 disabled:opacity-60"
           >
             {submitting
               ? isLogin
@@ -131,7 +131,7 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
               No account?{" "}
               <Link
                 href="/signup"
-                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+                className="font-medium text-rose-600 hover:underline dark:text-rose-400"
               >
                 Sign up
               </Link>
@@ -141,7 +141,7 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
               Already registered?{" "}
               <Link
                 href="/login"
-                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+                className="font-medium text-rose-600 hover:underline dark:text-rose-400"
               >
                 Log in
               </Link>
