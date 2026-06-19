@@ -110,28 +110,6 @@ export function TaskFormModal({ task, onClose, onSubmit }: TaskFormModalProps) {
             )}
           </div>
 
-          <div>
-            <label
-              htmlFor="task-description"
-              className="block text-sm font-medium"
-            >
-              Description
-            </label>
-            <textarea
-              id="task-description"
-              value={values.description}
-              onChange={(e) => set("description", e.target.value)}
-              rows={3}
-              className={inputClass}
-              placeholder="Optional details…"
-            />
-            {errors.description && (
-              <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">
-                {errors.description}
-              </p>
-            )}
-          </div>
-
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label
@@ -186,6 +164,28 @@ export function TaskFormModal({ task, onClose, onSubmit }: TaskFormModalProps) {
             {errors.dueDate && (
               <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">
                 {errors.dueDate}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="task-description"
+              className="block text-sm font-medium"
+            >
+              Description
+            </label>
+            <textarea
+              id="task-description"
+              value={values.description}
+              onChange={(e) => set("description", e.target.value)}
+              rows={3}
+              className={inputClass}
+              placeholder="Optional details…"
+            />
+            {errors.description && (
+              <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">
+                {errors.description}
               </p>
             )}
           </div>

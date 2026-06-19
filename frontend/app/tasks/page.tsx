@@ -102,10 +102,26 @@ export default function TasksPage() {
     query.status !== "" || query.q !== "" || query.all !== false;
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-3xl px-4 py-6 sm:py-10">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+    <div className="mx-auto min-h-screen w-full max-w-4xl px-4 py-6 sm:py-10">
+      <header className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold tracking-tight">TaskBoard</h1>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setFormTask(null);
+                setFormOpen(true);
+              }}
+              className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-rose-500 hover:shadow-lg"
+            >
+              + New task
+            </button>
+            <ThemeToggle />
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {user.email}
             {user.role === "admin" && (
@@ -114,37 +130,23 @@ export default function TasksPage() {
               </span>
             )}
           </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => {
               logout();
               router.replace("/login");
             }}
-            className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium shadow-sm transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+            className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium shadow-sm transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
           >
             Log out
           </button>
         </div>
       </header>
 
-      <div className="mt-6 flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">Your tasks</h2>
-          <button
-            type="button"
-            onClick={() => {
-              setFormTask(null);
-              setFormOpen(true);
-            }}
-            className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-rose-500 hover:shadow-lg"
-          >
-            + New task
-          </button>
-        </div>
-
+      <div className="mt-5 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <h2 className="mb-3 text-sm font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+          Filters
+        </h2>
         <TaskToolbar
           query={{ ...query, q: searchInput }}
           isAdmin={user.role === "admin"}
@@ -152,7 +154,8 @@ export default function TasksPage() {
         />
       </div>
 
-      <main className="mt-4">
+      <main className="mt-5">
+        <h2 className="mb-3 text-lg font-semibold">Your tasks</h2>
         {error ? (
           <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center dark:border-red-900 dark:bg-red-950/40">
             <p className="font-medium text-red-700 dark:text-red-300">

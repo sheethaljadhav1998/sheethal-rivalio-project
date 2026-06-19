@@ -53,41 +53,79 @@ export function TaskCard({
     !done && task.dueDate !== null && new Date(task.dueDate) < new Date();
 
   return (
-    <li className={`group flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900 ${priorityAccent[task.priority]}`}>
-      <input
-        type="checkbox"
-        checked={done}
-        onChange={() => onToggleComplete(task)}
-        aria-label={done ? "Mark as not done" : "Mark as done"}
-        className="mt-1 size-4 shrink-0 accent-rose-600"
-      />
+    <li
+      className={`group rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900 ${priorityAccent[task.priority]}`}
+    >
+      <div className="flex items-center gap-3">
+        <input
+          type="checkbox"
+          checked={done}
+          onChange={() => onToggleComplete(task)}
+          aria-label={done ? "Mark as not done" : "Mark as done"}
+          className="size-4 shrink-0 accent-rose-600"
+        />
+
+        <button
+          type="button"
+          onClick={() => onOpen(task)}
+          className="min-w-0 flex-1 text-left"
+        >
+          <p
+            className={`truncate font-semibold ${
+              done ? "text-zinc-400 line-through dark:text-zinc-500" : ""
+            }`}
+          >
+            {task.title}
+          </p>
+        </button>
+
+        <div className="flex shrink-0 gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
+          <button
+            type="button"
+            onClick={() => onEdit(task)}
+            aria-label={`Edit ${task.title}`}
+            className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+          >
+            ✏️
+          </button>
+          <button
+            type="button"
+            onClick={() => onDelete(task)}
+            aria-label={`Delete ${task.title}`}
+            className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+          >
+            🗑️
+          </button>
+        </div>
+      </div>
 
       <button
         type="button"
         onClick={() => onOpen(task)}
-        className="min-w-0 flex-1 text-left"
+        className="block w-full text-left"
       >
-        <p
-          className={`truncate font-semibold ${
-            done ? "text-zinc-400 line-through dark:text-zinc-500" : ""
-          }`}
-        >
-          {task.title}
-        </p>
         {task.description && (
-          <p className="mt-0.5 line-clamp-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 line-clamp-2 pl-7 text-sm text-zinc-500 dark:text-zinc-400">
             {task.description}
           </p>
         )}
-        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
-          <span
-            className={`rounded-full px-2.5 py-1 font-medium ${priorityStyles[task.priority]}`}
-          >
-            {task.priority}
-          </span>
-          <span className="rounded-full bg-zinc-100 px-2.5 py-1 font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-            {statusLabels[task.status]}
-          </span>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 pt-3 pl-7 text-xs dark:border-zinc-800">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`rounded-full px-2.5 py-1 font-medium ${priorityStyles[task.priority]}`}
+            >
+              {task.priority}
+            </span>
+            <span className="rounded-full bg-zinc-100 px-2.5 py-1 font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+              {statusLabels[task.status]}
+            </span>
+            {showOwner && task.userEmail && (
+              <span className="text-zinc-400 dark:text-zinc-500">
+                {task.userEmail}
+              </span>
+            )}
+          </div>
           {due && (
             <span
               className={
@@ -100,32 +138,8 @@ export function TaskCard({
               {overdue ? " (overdue)" : ""}
             </span>
           )}
-          {showOwner && task.userEmail && (
-            <span className="text-zinc-400 dark:text-zinc-500">
-              {task.userEmail}
-            </span>
-          )}
         </div>
       </button>
-
-      <div className="flex shrink-0 gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
-        <button
-          type="button"
-          onClick={() => onEdit(task)}
-          aria-label={`Edit ${task.title}`}
-          className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
-        >
-          ✏️
-        </button>
-        <button
-          type="button"
-          onClick={() => onDelete(task)}
-          aria-label={`Delete ${task.title}`}
-          className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:text-red-400"
-        >
-          🗑️
-        </button>
-      </div>
     </li>
   );
 }
